@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zup Comic Inventory</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>Zup Comic Inventory</h1>
+      <nav>
+        <button class="tab-btn active" data-tab="inventory">Inventory</button>
+        <button class="tab-btn" data-tab="low-stock">Low Stock</button>
+        <button class="tab-btn" data-tab="reports">Reports</button>
+        <button class="tab-btn" data-tab="alerts">
+          Alerts <span id="alert-badge" class="badge hidden">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="tab-inventory" class="tab-panel active">
+        <div class="panel-head">
+          <h2>All Comics</h2>
+          <button id="open-add-modal" class="primary">+ Add Comic</button>
+        </div>
+        <div class="table-wrap">
+          <table id="inventory-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Issue</th>
+                <th>Qty</th>
+                <th>Reorder at</th>
+                <th>Unit price</th>
+                <th>Value</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-low-stock" class="tab-panel">
+        <h2>Items at or below reorder threshold</h2>
+        <div class="table-wrap">
+          <table id="low-stock-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Issue</th>
+                <th>Qty</th>
+                <th>Reorder at</th>
+                <th>Unit price</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-reports" class="tab-panel">
+        <h2>Reports</h2>
+        <div class="cards">
+          <div class="card">
+            <div class="card-label">Total inventory value</div>
+            <div class="card-value" id="report-total-value">$0.00</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Total units on hand</div>
+            <div class="card-value" id="report-total-units">0</div>
+          </div>
+          <div class="card">
+            <div class="card-label">Distinct titles</div>
+            <div class="card-value" id="report-distinct-titles">0</div>
+          </div>
+        </div>
+        <h3>Fastest-selling comics</h3>
+        <div class="table-wrap">
+          <table id="top-sellers-table">
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Issue</th>
+                <th>Units sold</th>
+                <th>Revenue</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="tab-alerts" class="tab-panel">
+        <h2>Low-stock alerts</h2>
+        <p class="muted">
+          An alert is created whenever an item drops to or below its reorder threshold.
+        </p>
+        <ul id="alerts-list" class="alerts-list"></ul>
+      </section>
+    </main>
+
+    <div id="modal-backdrop" class="modal-backdrop hidden">
+      <div class="modal">
+        <h2 id="modal-title">Add Comic</h2>
+        <form id="comic-form">
+          <input type="hidden" id="comic-id" />
+          <label>
+            Title
+            <input type="text" id="comic-title" required />
+          </label>
+          <label>
+            Issue number
+            <input type="text" id="comic-issue" required />
+          </label>
+          <div class="row">
+            <label>
+              Quantity
+              <input type="number" id="comic-quantity" min="0" value="0" required />
+            </label>
+            <label>
+              Reorder threshold
+              <input type="number" id="comic-threshold" min="0" value="0" required />
+            </label>
+            <label>
+              Unit price
+              <input type="number" id="comic-price" min="0" step="0.01" value="0" required />
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button type="button" id="cancel-modal">Cancel</button>
+            <button type="submit" class="primary" id="save-comic">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="sale-backdrop" class="modal-backdrop hidden">
+      <div class="modal">
+        <h2>Record sale</h2>
+        <form id="sale-form">
+          <input type="hidden" id="sale-comic-id" />
+          <p id="sale-comic-label" class="muted"></p>
+          <label>
+            Quantity sold
+            <input type="number" id="sale-quantity" min="1" value="1" required />
+          </label>
+          <label>
+            Unit price (leave blank to use stored price)
+            <input type="number" id="sale-price" min="0" step="0.01" />
+          </label>
+          <div class="modal-actions">
+            <button type="button" id="cancel-sale">Cancel</button>
+            <button type="submit" class="primary">Record sale</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
